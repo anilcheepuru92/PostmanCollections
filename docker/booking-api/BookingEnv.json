@@ -1,0 +1,34 @@
+{
+	"id": "58837988-7b2a-4c45-bd65-78ae1b60291b",
+	"name": "BookingEnv",
+	"values": [
+		{
+			"key": "baseurl",
+			"value": "https://restful-booker.herokuapp.com",
+			"type": "default",
+			"enabled": true
+		},
+		{
+			"key": "username",
+			"value": "admin",
+			"type": "default",
+			"enabled": false
+		},
+		{
+			"key": "password",
+			"value": "password123",
+			"type": "default",
+			"enabled": true
+		},
+		{
+			"key": "bookingId",
+			"value": 1,
+			"type": "any",
+			"enabled": true
+		}
+	],
+	"color": null,
+	"_postman_variable_scope": "environment",
+	"_postman_exported_at": "2026-07-14T13:04:19.585Z",
+	"_postman_exported_using": "Postman/12.19.0"
+}

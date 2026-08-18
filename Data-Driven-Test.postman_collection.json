@@ -1,0 +1,84 @@
+{
+  "info": {
+    "_postman_id": "8c81b9df-92b8-43d4-aef3-3929cf09d631",
+    "name": "Data-Driven-Test",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "47694461",
+    "_collection_link": "https://go.postman.co/collection/47694461-8c81b9df-92b8-43d4-aef3-3929cf09d631?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "1-CreateBulkUsers",
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "exec": [
+              ""
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "\r",
+              "pm.test(\"Check response data\", function(){\r",
+              "    let responseJson = pm.response.json();\r",
+              "    // Verify field names in the response and the input file\r",
+              "    pm.expect(responseJson.name).to.equal(pm.iterationData.get('name')); // verify if name matches\r",
+              "    pm.expect(responseJson.gender).to.equal(pm.iterationData.get('gender')); // verify if gender matches\r",
+              "    pm.expect(responseJson.status).to.equal(pm.iterationData.get('status')); // verify if status matches\r",
+              "\r",
+              "    // Verify dynamically generated email in the response\r",
+              "    let actualEmail = responseJson.email;\r",
+              "    let rawBody = pm.request.body.raw;\r",
+              "    let user = JSON.parse(rawBody); // parse the raw body to get the user object\r",
+              "    let expectedEmail = user.email; // get the expected email from the user object\r",
+              "    pm.expect(actualEmail).to.equal(expectedEmail); // verify if the actual email matches the expected email\r",
+              "    \r",
+              "})"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "{{token}}",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"name\": \"{{name}}\",\r\n    \"email\": \"{{$randomEmail}}\",\r\n    \"gender\": \"{{gender}}\",\r\n    \"status\": \"{{status}}\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseURL}}/public/v2/users",
+          "host": [
+            "{{baseURL}}"
+          ],
+          "path": [
+            "public",
+            "v2",
+            "users"
+          ]
+        }
+      },
+      "response": []
+    }
+  ]
+}

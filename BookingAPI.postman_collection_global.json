@@ -1,0 +1,286 @@
+{
+  "info": {
+    "_postman_id": "af8c1210-0933-42fa-908e-b19e3e01638e",
+    "name": "BookingAPI",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "47694461",
+    "_collection_link": "https://go.postman.co/collection/47694461-af8c1210-0933-42fa-908e-b19e3e01638e?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "1-CreateToken",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "let responseJson = pm.response.json();\r",
+              "let token = responseJson.token;\r",
+              "console.log(`Token ID: ${token}`)\r",
+              "pm.variables.set(\"TOKENID\", token)\r",
+              ""
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \"username\" : \"{{username}}\",\n    \"password\" : \"{{password}}\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{globalBaseUrl}}/auth",
+          "host": [
+            "{{globalBaseUrl}}"
+          ],
+          "path": [
+            "auth"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "2-GetBookingIDs",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "//fetch any 'bookingid' value from response json and assign it to the collection variable\r",
+              "let responseJson = pm.response.json();\r",
+              "let bookingId = responseJson[0].bookingid; // Assuming the first contact's id is needed\r",
+              "pm.environment.set(\"bookingId\", bookingId); // Set the environment variable 'bookingId' to the fetched id value\r",
+              "console.log(\"Obtained ID: \"+bookingId)\r",
+              "console.log(\"Contact ID:\"+ pm.environment.get(\"bookingId\"))"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseurl}}/booking",
+          "host": [
+            "{{baseurl}}"
+          ],
+          "path": [
+            "booking"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "3-GetSingleBookingID",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseurl}}/booking/{{bookingId}}",
+          "host": [
+            "{{baseurl}}"
+          ],
+          "path": [
+            "booking",
+            "{{bookingId}}"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "4-CreateABooking",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \"firstname\" : \"{{$randomFirstName}}\",\n    \"lastname\" : \"{{$randomLastName}}\",\n    \"totalprice\" : 1111,\n    \"depositpaid\" : true,\n    \"bookingdates\" : {\n        \"checkin\" : \"2018-01-02\",\n        \"checkout\" : \"2019-01-02\"\n    },\n    \"additionalneeds\" : \"Breakfast\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseurl}}/booking",
+          "host": [
+            "{{baseurl}}"
+          ],
+          "path": [
+            "booking"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "5-UpdateABooking",
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "exec": [
+              "// let cookieToken = pm.variables.get(\"COOKIETOKEN\")\r",
+              "// let token = pm.variables.get(\"TOKENID\")\r",
+              "// pm.request.headers.add({key: \"Cookie\", value: \"token=\"+token})\r",
+              "// console.log('Token before put: '+token)"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Cookie",
+            "value": "token={{new_token_id}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \"firstname\" : \"{{$randomFirstName}}\",\n    \"lastname\" : \"Brown\",\n    \"totalprice\" : 111,\n    \"depositpaid\" : true,\n    \"bookingdates\" : {\n        \"checkin\" : \"2018-01-01\",\n        \"checkout\" : \"2019-01-01\"\n    },\n    \"additionalneeds\" : \"Breakfast\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseurl}}/booking/{{bookingId}}",
+          "host": [
+            "{{baseurl}}"
+          ],
+          "path": [
+            "booking",
+            "{{bookingId}}"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "6-DeleteABooking",
+      "request": {
+        "method": "DELETE",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Cookie",
+            "value": "token={{new_token_id}}"
+          }
+        ],
+        "url": {
+          "raw": "{{baseurl}}/booking/{{bookingId}}",
+          "host": [
+            "{{baseurl}}"
+          ],
+          "path": [
+            "booking",
+            "{{bookingId}}"
+          ]
+        }
+      },
+      "response": []
+    }
+  ],
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "packages": {},
+        "requests": {},
+        "exec": [
+          "//Only for PUT and DELETE calls\r",
+          "if(pm.info.requestName === \"5-UpdateABooking\" || pm.info.requestName === \"6-DeleteABooking\"){\r",
+          "\r",
+          "//generate a token using token API\r",
+          "pm.sendRequest({\r",
+          "    method: 'POST',\r",
+          "    url: pm.environment.get('baseurl') +'/auth',\r",
+          "    header: {\r",
+          "        'Content-type': 'application/json'\r",
+          "    },\r",
+          "    body: {\r",
+          "        mode: 'raw',\r",
+          "        //convert javascript object to JSON\r",
+          "        raw: JSON.stringify({\r",
+          "            'username': pm.environment.get('username'),\r",
+          "            'password': pm.environment.get('password')\r",
+          "        }) \r",
+          "    }\r",
+          "}, function(error, response){\r",
+          "    if(error){\r",
+          "        console.log(error)\r",
+          "    }\r",
+          "    else{\r",
+          "        // response --> JSON. Convert it to JS object\r",
+          "        let responseBody = JSON.parse(response.text())\r",
+          "        let tokenID = responseBody.token\r",
+          "        console.log(`New tokenID: ${tokenID}`)\r",
+          "        pm.variables.set('new_token_id', tokenID)\r",
+          "    }\r",
+          "})\r",
+          "}"
+        ]
+      }
+    },
+    {
+      "listen": "test",
+      "script": {
+        "type": "text/javascript",
+        "packages": {},
+        "requests": {},
+        "exec": [
+          ""
+        ]
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "bookingId",
+      "value": ""
+    }
+  ]
+}
